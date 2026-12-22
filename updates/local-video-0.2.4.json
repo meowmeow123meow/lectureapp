@@ -1,0 +1,242 @@
+{
+  "app/src/main/assets/index.html": {
+    "sha256": "1c140bb38652100551f3e50e8bfdbc9abc8431aceb7a3565dd5b532f82288d46",
+    "edits": [
+      [
+        6842,
+        6861,
+        " video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#05080d}.video.zoom-active iframe,.video.zoom-active video"
+      ],
+      [
+        8159,
+        8205,
+        "import a JSON pack from your library. Link local videos for offline playback"
+      ],
+      [
+        8335,
+        8336,
+        "button id=\"firstImport\">Import JSON</button></"
+      ],
+      [
+        8924,
+        8924,
+        "></div><div class=\"row\"><button id=\"localBtn\">Choose local video</button><button id=\"onlineBtn\" hidden>Use YouTube instead</button><small id=\"localLabel\" class=\"grow\"></small"
+      ],
+      [
+        12145,
+        12159,
+        "YouTube or local video"
+      ],
+      [
+        14778,
+        14779,
+        "YouTube p"
+      ],
+      [
+        14806,
+        14806,
+        "Local videos can play offline. "
+      ],
+      [
+        15025,
+        15025,
+        "></div></dialog>\n<dialog class=\"dialog\" id=\"localImportDialog\"><div class=\"stack\"><div class=\"row\"><h2 class=\"grow\">Choose video sources</h2><button data-close=\"localImportDialog\">Done</button></div><p class=\"muted\">Choose a video already saved on this tablet for each lecture, or keep YouTube. Use the complete original video so the timestamps match.</p><div id=\"localImportList\" class=\"stack\"></div"
+      ],
+      [
+        19933,
+        19940,
+        "l.localOnly=raw.localOnly===true;l.packId=String(raw.packId||'').slice(0,300);if(typeof raw.studyNotes==='string')l.studyNotes=raw.studyNotes;if(raw.sourceInfo&&typeof raw.sourceInfo==='object')l.sourceInfo=raw.sourceInfo;if(raw.localVideo&&/^[a-f0-9-]{36}$/.test(String(raw.localVideo.token||'')))l.localVideo={token:raw.localVideo.token,name:String(raw.localVideo.name||'Local video').slice(0,300)};const v"
+      ],
+      [
+        21675,
+        21676,
+        "(l.localOnly?'Local lecture':'"
+      ],
+      [
+        21698,
+        21698,
+        ")"
+      ],
+      [
+        22600,
+        22605,
+        "!!l.localVideo||l.localOnly===true"
+      ],
+      [
+        23651,
+        23651,
+        "||l.localVideo||l.localOnly"
+      ],
+      [
+        25828,
+        25889,
+        "createLocalPlayer(l){\n const g=generation,v=el('video');v.id='ytMount';v.playsInline=true;v.preload='metadata';v.setAttribute('aria-label','Local lecture video');$('ytMount').replaceWith(v);$('placeholder').hidden=true;playerStatus('Opening local video…');\n const current=()=>g===generation;const setPlaying=()=>{if(!current())return;playing=!v.paused&&!v.ended;$('playBtn').textContent=playing?'❚❚ Pause':'▶ Play';publishLectureSelection()};\n player={getVideoData:()=>({video_id:l.id}),getCurrentTime:()=>v.currentTime,getDuration:()=>Number.isFinite(v.duration)?v.duration:0,getAvailablePlaybackRates:()=>SPEEDS,setPlaybackRate:r=>{v.playbackRate=r},seekTo:t=>{v.currentTime=Math.max(0,Math.min(t,Number.isFinite(v.duration)?v.duration:t));pendingSeek=null},playVideo:()=>v.play().catch(()=>{if(current())playerStatus('Could not start local video. Try Play or choose the file again.','warn')}),pauseVideo:()=>v.pause(),destroy:()=>{v.pause();v.removeAttribute('src');v.load();v.remove()}};\n v.addEventListener('loadedmetadata',()=>{if(!current())return;ready=true;actualVideo=l.id;duration=player.getDuration();const target=desired||{time:l.position,play:false};player.seekTo(target.time);v.playbackRate=l.speed;playerStatus('Local video · available offline','ok');updateClock();if(target.play)player.playVideo()});\n for(const event of ['play','pause','ended'])v.addEventListener(event,setPlaying);\n v.addEventListener('error',()=>{if(!current())return;ready=false;playing=false;$('playBtn').textContent='▶ Play';playerStatus('Local file unavailable or unsupported. Choose local video again.','warn');updateClock()});\n v.addEventListener('click',()=>playToggle());v.src='/lectureapp/media/'+encodeURIComponent(l.localVideo.token);updateClock();\n}\nfunction startPlayer(time,autoplay=false){destroyPlayer();const l=acti"
+      ],
+      [
+        26001,
+        26015,
+        "if(l.localVideo){createLocalPlayer(l);return}if(l.localOnly){playerStatus('Choose a local video for this lecture.','warn');updateClock();return}playerStatus('"
+      ],
+      [
+        26385,
+        26385,
+        "&&!l.localOnly&&!l.localVideo"
+      ],
+      [
+        26717,
+        26734,
+        "l.localVideo&&player&&$('ytMount').error)chooseLocal(l.id);else if(!player){if(l.localOnly&&!l.localVideo)chooseLocal(l.id);else if(l.localVideo)startPlayer(l.position,true);else loadAPI()}"
+      ],
+      [
+        28916,
+        28916,
+        "l.localOnly?'':"
+      ],
+      [
+        28948,
+        28948,
+        ");renderSource("
+      ],
+      [
+        37201,
+        37203,
+        "'Local video',()=>chooseLocal(l.id)),btn(l."
+      ],
+      [
+        37442,
+        37442,
+        "if(l.localVideo)forgetLocal(l.localVideo.token);"
+      ],
+      [
+        37842,
+        37842,
+        "&&!l.localOnly"
+      ],
+      [
+        39096,
+        39136,
+        "('fileInput').click()}\nlet sourceChoiceIds=[];\nfunction pendingKey(x){if(x.packId)return String(x.packId).slice(0,300);const str=[x.title,x.folder,x.source].join(\"|\");let h=2166136261;for(let i=0;i<str.length;i++)h=Math.imul(h^str.charCodeAt(i),16777619);return \"pending-\"+(h>>>0).toString(16)}\nfunction pendingId(x){const key=pendingKey(x);const existing=Object.values(db.lectures).find(l=>l.localOnly&&l.packId===key);if(existing)return existing.id;let id;do{id='loc'+Array.from(crypto.getRandomValues(new Uint8Array(4)),b=>b.toString(16).padStart(2,'0')).join('')}while(db.lectures[id]);return id}\nfunction mergeLecture(id,x){const previous=db.lectures[id],l=sanitizeLecture(id,x);if(l.localOnly&&!l.packId)l.packId=pendingKey(x);if(previous?.localVideo)l.localVideo=previous.localVideo;db.lectures[id]=l;return l}\nfunction renderSource(){const l=active();if(!l)return;$('localBtn').textContent=l.localVideo?'Change local video':'Choose local video';$('onlineBtn').hidden=!l.localVideo||l.localOnly;$('localLabel').textContent=l.localVideo?l.localVideo.name:l.localOnly?'No video attached':'YouTube source'}\nfunction chooseLocal(id){if(!db.lectures[id])return;if(!nativePort){alert('Local file selection requires the updated Android app.');return}nativePort.postMessage(JSON.stringify({type:'pickLocalVideo',id}))}\nfunction forgetLocal(token){if(nativePort&&!Object.values(db.lectures).some(l=>l.localVideo?.token===token))nativePort.postMessage(JSON.stringify({type:'forgetLocalVideo',token}))}\nfunction localPicked(msg){const l=db.lectures[msg.id];if(!l||!(/^[a-f0-9-]{36}$/.test(msg.token||'')))return;const old=l.localVideo?.token;if(db.active===l.id)capture();l.localVideo={token:msg.token,name:String(msg.name||'Local video')};if(db.active===l.id){startPlayer(l.position,false);renderSource()}if(old&&old!==msg.token)forgetLocal(old);save();renderLibrary();renderSourceChoices()}\nfunction useOnline(id){const l=db.lectures[id];if(!l||l.localOnly)return;if(db.active===id)capture();const old=l.localVideo?.token;delete l.localVideo;if(old)forgetLocal(old);if(db.active===id){startPlayer(l.position,false);renderSource()}save();renderLibrary();renderSourceChoices()}\nfunction renderSourceChoices(){const root=$('localImportList');root.replaceChildren();for(const id of sourceChoiceIds){const l=db.lectures[id];if(!l)continue;const card=el('div','library-card'),row=el('div','row');card.append(el('h3','',title(l)),el('small','',l.localVideo?l.localVideo.name:l.localOnly?'Local video required':'YouTube selected'));row.append(btn(l.localVideo?'Change local video':'Choose local video',()=>chooseLocal(id),'primary'));if(!l.localOnly&&l.localVideo)row.append(btn('Use YouTube',()=>useOnline(id)));card.append(row);root.append(card)}}\nfunction showSourceChoices(ids){sourceChoiceIds=[...new Set(ids)];renderSourceChoices();if($('libraryDialog').open)$('libraryDialog').close();if($('settingsDialog').open)$('settingsDialog').close();if(sourceChoiceIds.length&&!$('localImportDialog').open)$('localImportDialog').showModal()}\nfunction importTe"
+      ],
+      [
+        39821,
+        39821,
+        "const imported=[];"
+      ],
+      [
+        39882,
+        39921,
+        "{mergeLecture(id,x);imported.push(id)}for(const x of (Array.isArray(obj.pending)?obj.pending:[])){if(!x||typeof x!=='object')continue;const linked=parseURL(x.id||x.sourceInfo?.url||'');const id=linked?.id||pendingId(x);mergeLecture(id,{...x,localOnly:!linked});imported.push(id)}d"
+      ],
+      [
+        40020,
+        40023,
+        ",...((Array.isArray(obj.pending)||!Array.isArray(obj.tabs))?imported:[])])]"
+      ],
+      [
+        40297,
+        40297,
+        ");showSourceChoices(imported"
+      ],
+      [
+        40609,
+        40632,
+        "merg"
+      ],
+      [
+        40831,
+        40833,
+        "showSourceChoices([id]);re"
+      ],
+      [
+        41683,
+        41684,
+        ";if(msg.type==='localVideo')localPicked(msg);if(msg.type==='localVideoError'){alert(msg.message||'Could not open local video.');}}"
+      ],
+      [
+        42372,
+        42372,
+        "Import').onclick=()=>importPick('backup');$('localBtn').onclick=()=>{if(active())chooseLocal(active().id)};$('onlineBtn').onclick=()=>{if(active())useOnline(active().id)};$('first"
+      ],
+      [
+        42777,
+        42777,
+        "&&!(editingId&&db.lectures[editingId]?.localOnly)"
+      ],
+      [
+        49742,
+        49742,
+        "||l.localOnly"
+      ]
+    ]
+  },
+  "app/src/main/java/com/lectureapp/study/MainActivity.java": {
+    "sha256": "537782b9e819b13807e681560942430be8912c92581372caf9b0525e70795b4f",
+    "edits": [
+      [
+        297,
+        301,
+        "android.provider.OpenableColumns;\nimport android.content.res.AssetFileDescriptor;\nimport android.database.Cursor;\nimport java.util.*;\nimport java.util.regex.*;\nimport org."
+      ],
+      [
+        620,
+        620,
+        ", LOCAL_VIDEO=103"
+      ],
+      [
+        759,
+        759,
+        "private String localLectureId;\n    private JSONObject pendingLocalResult;\n    private static final String MEDIA_PATH=\"/lectureapp/media/\";\n    "
+      ],
+      [
+        835,
+        835,
+        "if(state!=null)localLectureId=state.getString(\"localLectureId\");"
+      ],
+      [
+        1894,
+        1894,
+        "\n                Uri u=r.getUrl();\n                if(\"https\".equals(u.getScheme())&&\"com.lectureapp.study\".equals(u.getHost())&&u.getPath()!=null&&u.getPath().startsWith(MEDIA_PATH))return localResponse(r,u.getPath().substring(MEDIA_PATH.length()));"
+      ],
+      [
+        4065,
+        4071,
+        "    if(pendingLocalResult!=null){send(pendingLocalResult);pendingLocalResult=null;}\n    }\n    "
+      ],
+      [
+        4190,
+        4196,
+        "pickLocalVideo\": pickLocalVideo(m.optString(\"id\"));break;\n        case \"forgetLocalVideo\": forgetLocalVideo(m.optString(\"token\"));break;\n        case \"linkSe"
+      ],
+      [
+        5256,
+        5366,
+        " file picker installed\");}break;\n    }}catch(Exception e){toast(\"LectureApp could not complete this action\");}}\n    private SharedPreferences mediaPrefs(){return getSharedPreferences(\"local_video_files\",MODE_PRIVATE);}\n    private boolean validToken(String s){return s!=null&&s.matches(\"[a-f0-9-]{36}\");}\n    private void deliverLocal(JSONObject result){if(port==null)pendingLocalResult=result;else send(result);}\n    private void localError(String message){try{deliverLocal(new JSONObject().put(\"type\",\"localVideoError\").put(\"message\",message));}catch(Exception ignored){toast(message);}}\n    private void pickLocalVideo(String id){\n        if(!id.matches(\"[A-Za-z0-9_-]{11}\")||localLectureId!=null)return;\n        localLectureId=id;\n        Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT).setType(\"video/*\").addCategory(Intent.CATEGORY_OPENABLE).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);\n        try{startActivityForResult(i,LOCAL_VIDEO);}catch(ActivityNotFoundException e){localLectureId=null;localError(\"No video file picker installed.\");}\n    }\n    private String fileName(Uri uri){try(Cursor c=getContentResolver().query(uri,new String[]{OpenableColumns.DISPLAY_NAME},null,null,null)){if(c!=null&&c.moveToFirst()&&!c.isNull(0))return c.getString(0);}catch(Exception ignored){}return \"Local video\";}\n    private void finishLocalPick(int result,Intent data){\n        String id=localLectureId;localLectureId=null;\n        if(id==null||result!=RESULT_OK||data==null||data.getData()==null)return;\n        Uri uri=data.getData();if(!\"content\".equals(uri.getScheme())){localError(\"Select a video using the Android file picker.\");return;}\n        try{\n            String mime=getContentResolver().getType(uri);if(mime!=null&&!mime.startsWith(\"video/\")&&!\"application/octet-stream\".equals(mime))throw new IOException();\n            try(AssetFileDescriptor fd=getContentResolver().openAssetFileDescriptor(uri,\"r\")){if(fd==null||fd.getLength()<0)throw new IOException();}\n            getContentResolver().takePersistableUriPermission(uri,Intent.FLAG_GRANT_READ_URI_PERMISSION);\n            String token=UUID.randomUUID().toString();\n            if(!mediaPrefs().edit().putString(token,uri.toString()).commit())throw new IOException();\n            deliverLocal(new JSONObject().put(\"type\",\"localVideo\").put(\"id\",id).put(\"token\",token).put(\"name\",fileName(uri)));\n        }catch(Exception e){localError(\"Could not link that video. Choose a regular video file stored on this tablet (MP4 recommended).\");}\n    }\n    private void forgetLocalVideo(String token){\n        if(!validToken(token))return;String uri=mediaPrefs().getString(token,null);if(uri==null)return;\n        mediaPrefs().edit().remove(token).commit();\n        if(!mediaPrefs().getAll().containsValue(uri))try{getContentResolver().releasePersistableUriPermission(Uri.parse(uri),Intent.FLAG_GRANT_READ_URI_PERMISSION);}catch(Exception ignored){}\n    }\n    private WebResourceResponse mediaError(int code,String reason){return new WebResourceResponse(\"text/plain\",\"UTF-8\",code,reason,Collections.emptyMap(),new ByteArrayInputStream(reason.getBytes(StandardCharsets.UTF_8)));}\n    private WebResourceResponse localResponse(WebResourceRequest request,String token){\n        if(!validToken(token)||!\"GET\".equals(request.getMethod()))return mediaError(404,\"Not Found\");\n        String stored=mediaPrefs().getString(token,null);if(stored==null)return mediaError(404,\"Not Found\");\n        AssetFileDescriptor fd=null;InputStream in=null;\n        try{\n            Uri uri=Uri.parse(stored);fd=getContentResolver().openAssetFileDescriptor(uri,\"r\");if(fd==null)throw new IOException();\n            long size=fd.getLength();if(size<=0)throw new IOException();\n            String range=null;for(Map.Entry<String,String> h:request.getRequestHeaders().entrySet())if(\"Range\".equalsIgnoreCase(h.getKey()))range=h.getValue();\n            long start=0,end=size-1;boolean partial=range!=null;\n            if(partial){Matcher m=Pattern.compile(\"bytes=(\\\\d*)-(\\\\d*)\").matcher(range.trim());\n                if(!m.matches()||(m.group(1).isEmpty()&&m.group(2).isEmpty())){fd.close();return rangeError(size);}\n                if(m.group(1).isEmpty()){long suffix=Long.parseLong(m.group(2));if(suffix<=0){fd.close();return rangeError(size);}start=Math.max(0,size-suffix);}\n                else{start=Long.parseLong(m.group(1));if(!m.group(2).isEmpty())end=Math.min(end,Long.parseLong(m.group(2)));}\n                if(start>=size||start>end){fd.close();return rangeError(size);}\n            }\n            in=fd.createInputStream();long left=start;while(left>0){long n=in.skip(left);if(n<=0){if(in.read()<0)throw new EOFException();n=1;}left-=n;}\n            long count=end-start+1;Map<String,String> headers=new HashMap<>();headers.put(\"Accept-Ranges\",\"bytes\");headers.put(\"Content-Length\",Long.toString(count));headers.put(\"Cache-Control\",\"no-store\");if(partial)headers.put(\"Content-Range\",\"bytes \"+start+\"-\"+end+\"/\"+size);\n            String mime=getContentResolver().getType(uri);if(mime==null||!mime.startsWith(\"video/\"))mime=\"video/mp4\";\n            final AssetFileDescriptor owner=fd;final InputStream stream=in;\n            InputStream bounded=new FilterInputStream(stream){long remaining=count;@Override public int read()throws IOException{if(remaining<=0)return -1;int b=super.read();if(b>=0)remaining--;return b;}@Override public int read(byte[] b,int off,int len)throws IOException{if(len==0)return 0;if(remaining<=0)return -1;int n=super.read(b,off,(int)Math.min(len,remaining));if(n>0)remaining-=n;return n;}@Override public long skip(long n)throws IOException{long k=super.skip(Math.min(n,remaining));remaining-=k;return k;}@Override public int available()throws IOException{return (int)Math.min(super.available(),remaining);}@Override public void close()throws IOException{try{super.close();}finally{owner.close();}}};\n            return new WebResourceResponse(mime,null,partial?206:200,partial?\"Partial Content\":\"OK\",headers,bounded);\n        }catch(Exception e){try{if(in!=null)in.close();if(fd!=null)fd.close();}catch(IOException ignored){}return mediaError(404,\"Local Video Unavailable\");}\n    }\n    private WebResourceResponse rangeError(long size){Map<String,String> headers=new HashMap<>();headers.put(\"Content-Range\",\"bytes */\"+size);return new WebResourceResponse(\"text/plain\",\"UTF-8\",416,\"Range Not Satisfiable\",headers,new ByteArrayInputStream(new byte[0]));"
+      ],
+      [
+        7323,
+        7324,
+        "LOCAL_VIDEO){finishLocalPick(result,data);}else if(request==P"
+      ],
+      [
+        7862,
+        7862,
+        "}\n    @Override protected void onSaveInstanceState(Bundle state){super.onSaveInstanceState(state);state.putString(\"localLectureId\",localLectureId);"
+      ]
+    ]
+  },
+  "app/build.gradle": {
+    "sha256": "ea6cfc10d6cc84f5b73028d882d2172a82bf647f1197e4d3d84ecc8c8c9dbe81",
+    "edits": [
+      [
+        230,
+        231,
+        "5"
+      ],
+      [
+        257,
+        266,
+        "4-local-video"
+      ]
+    ]
+  }
+}
